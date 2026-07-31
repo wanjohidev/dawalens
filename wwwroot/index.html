@@ -1,15 +1,104 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <title>dawalens</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DawaLens</title>
     <link rel="stylesheet" href="/css/pico.min.css">
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 
 <body>
 
-</body>
+    <main class="container">
 
+        <h1>DawaLens</h1>
+        <p>Search for a drug, review the details, send it to a patient.</p>
+
+        <form id="search-form">
+            <fieldset role="group">
+                <input type="search" id="drug-name" placeholder="Search a drug e.g. Ibuprofen" required>
+                <button type="submit">Search</button>
+            </fieldset>
+        </form>
+
+        <p id="error-message" hidden></p>
+
+        <section id="results" hidden>
+
+            <header>
+                <h2 id="result-name"></h2>
+                <p id="result-manufacturer"></p>
+                <button id="whatsapp-btn" disabled title="coming-sson">Send to WhatsApp</button>
+            </header>
+        
+
+            <div class="category-grid">
+                <details open>
+                    <summary><strong>Purpose</strong></summary>
+                    <p data-field="purpose"></p>
+                </details>
+
+                <details open>
+                    <summary><strong>Active Ingredient</strong></summary>
+                    <p data-field="activeIngredient"></p>
+                </details>
+
+                <details open>
+                    <summary><strong>Indications & Usage</strong></summary>
+                    <p data-field="indicationsAndUsage"></p>
+                </details>
+
+                <details open>
+                    <summary><strong>Dosage & Administration</strong></summary>
+                    <p data-field="dosageAndAdministration"></p>
+                </details>
+
+                <details open>
+                    <summary><strong>Storage & Handling</strong></summary>
+                    <p data-field="storageAndHandling"></p>
+                </details>
+
+                <details open>
+                    <summary><strong>When Using</strong></summary>
+                    <p data-field="whenUsing"></p>
+                </details>
+
+                <details open>
+                    <summary><strong>Ask a Doctor</strong></summary>
+                    <p data-field="askDoctor"></p>
+                </details>
+
+
+                <details open>
+                    <summary><strong>Warnings</strong></summary>
+                    <p data-field="warnings"></p>
+                </details>
+
+                <details open>
+                    <summary><strong>Pregnancy & Breastfeeding</strong></summary>
+                    <p data-field="pregnancyAndBreastFeeding"></p>
+                </details>
+
+                <details open>
+                    <summary><strong>Do Not Use</strong></summary>
+                    <p data-field="doNotUse"></p>
+                </details>
+
+                <details open>
+                    <summary><strong>Stop Use</strong></summary>
+                    <p data-field="stopUse"></p>
+                </details>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer><small>Data sourced from the public OpenFDA API. For informational purposes only.</small></footer>
+
+    <script src="/js/script.js"></script>
+</body>
 </html>

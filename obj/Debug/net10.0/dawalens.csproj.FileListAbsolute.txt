@@ -176,9 +176,10 @@
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/rjsmrazor.dswa.cache.json
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/rjsmcshtml.dswa.cache.json
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/scopedcss/bundle/dawalens.styles.css
-/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/mhzrre1ckd-{0}-5ipweew5fc-5ipweew5fc.gz
-/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/uu8sstmb6r-{0}-q8pb05fmoe-q8pb05fmoe.gz
-/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/a4rvor0lb4-{0}-5ipweew5fc-5ipweew5fc.gz
+/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/pf6mf5xvcu-{0}-5chl36r618-5chl36r618.gz
+/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/mhzrre1ckd-{0}-u0hvay7laj-u0hvay7laj.gz
+/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/uu8sstmb6r-{0}-r0beuqxerm-r0beuqxerm.gz
+/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/a4rvor0lb4-{0}-ru2wpi5ipe-ru2wpi5ipe.gz
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/staticwebassets.build.json
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/staticwebassets.build.json.cache
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/staticwebassets.development.json
