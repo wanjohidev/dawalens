@@ -32,28 +32,55 @@ namespace dawalens.Mapper
             };
         }
 
-        public static CachedDrugLabel MapToCachedDrugLabel(DrugLabel label)
+        public static CachedDrugLabel MapToCachedDrugLabel(DrugLabelResults label)
         {
             return new CachedDrugLabel
             {
-                GenericName = label.OpenFda?.GenericName?.FirstOrDefault() ?? "N/A",
+                GenericName = label.OpenFda?.GenericName?.FirstOrDefault() 
+                    ?? label.OpenFda?.BrandName?.FirstOrDefault()
+                    ?? label.OpenFda?.SubstanceName?.FirstOrDefault()
+                    ?? "N/A",
+
                 Manufacturer = label.OpenFda?.ManufacturerName?.FirstOrDefault() ?? "N/A",
 
                 Purpose = label.Purpose?.FirstOrDefault() ?? "N/A",
-                ActiveIngredient = label.ActiveIngredient?.FirstOrDefault() ?? "N/A",
+
+                ActiveIngredient = label.ActiveIngredient?.FirstOrDefault() 
+                    ?? label.Description?.FirstOrDefault()
+                    ?? "N/A",
+
                 IndicationsAndUsage = label.IndicationsAndUsage?.FirstOrDefault() ?? "N/A",
+
                 DosageAndAdministration = label.DosageAndAdministration?.FirstOrDefault() ?? "N/A",
+
                 StorageAndHandling = label.StorageAndHandling?.FirstOrDefault() ?? "N/A",
 
-                WhenUsing = label.WhenUsing?.FirstOrDefault() ?? "N/A",
-                AskDoctor = label.AskDoctor?.FirstOrDefault() ?? "N/A",
-                Warnings = label.Warnings?.FirstOrDefault() ?? "N/A",
+                WhenUsing = label.WhenUsing?.FirstOrDefault() 
+                    ?? label.InformationForPatients?.FirstOrDefault()
+                    ?? "N/A",
 
-                PregnancyOrBreastFeeding = label.PregnancyOrBreastFeeding?.FirstOrDefault() ?? "N/A",
-                DoNotUse = label.DoNotUse?.FirstOrDefault() ?? "N/A",
-                StopUse = label.StopUse?.FirstOrDefault() ?? "N/A",
+                AskDoctor = label.AskDoctor?.FirstOrDefault() 
+                    ?? "N/A",
 
-                CachedAt = DateTime.UtcNow
+                Warnings = label.Warnings?.FirstOrDefault()
+                    ?? label.BoxedWarning?.FirstOrDefault()
+                    ?? label.WarningsAndCautions?.FirstOrDefault() 
+                    ?? "N/A",
+
+                PregnancyOrBreastFeeding = label.PregnancyOrBreastFeeding?.FirstOrDefault() 
+                    ?? label.Pregnancy?.FirstOrDefault()
+                    ?? label.NursingMothers?.FirstOrDefault()
+                    ?? "N/A",
+
+                DoNotUse = label.DoNotUse?.FirstOrDefault() 
+                    ?? label.Contraindications?.FirstOrDefault()
+                    ?? "N/A",
+                    
+                StopUse = label.StopUse?.FirstOrDefault() 
+                    ?? label.AdverseReactions?.FirstOrDefault()
+                    ?? "N/A",
+
+                CachedAt = DateTime.Now
  
             };
         }

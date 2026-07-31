@@ -50,15 +50,15 @@ namespace dawalens.Services
             if (!response.IsSuccessStatusCode)
                 return null;
             
-            var fdaResponse = await response.Content.ReadFromJsonAsync<OpenFdaResponse>();
+            var openFdaResponse = await response.Content.ReadFromJsonAsync<OpenFdaResponse>();
 
-            var result = fdaResponse?.Results?.FirstOrDefault();
-            if (result == null)
+            var drugLabelResult = openFdaResponse?.Results?.FirstOrDefault();
+            if (drugLabelResult == null)
                 return null;
 
             // 3. After retrieving from OpenFDA API, map & save to cache
 
-            var drugToCache = DrugMapper.MapToCachedDrugLabel(result);
+            var drugToCache = DrugMapper.MapToCachedDrugLabel(drugLabelResult);
             await _cacheRepo.SaveToCacheAsync(drugToCache);
 
             var drugLabelDto = DrugMapper.MapToDrugLabelDto(drugToCache);

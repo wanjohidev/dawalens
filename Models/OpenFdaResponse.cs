@@ -12,7 +12,7 @@ namespace dawalens.Models
         public Meta Meta { get; set; }
 
         [JsonPropertyName("results")]
-        public List<DrugLabel> Results { get; set; }
+        public List<DrugLabelResults> Results { get; set; }
     }
 
 
@@ -47,7 +47,7 @@ namespace dawalens.Models
         public int Total { get; set; }
     }
 
-    public partial class DrugLabel
+    public partial class DrugLabelResults
     {
         [JsonPropertyName("spl_product_data_elements")]
         public List<string> SplProductDataElements { get; set; }
@@ -114,6 +114,35 @@ namespace dawalens.Models
 
         [JsonPropertyName("openfda")]
         public OpenFda OpenFda { get; set; }
+
+        // EXTRA PROPERTIES - Fallbacks when above Properties have no content (e.g. in the case of different OTC vs Prescription Labelling)
+        [JsonPropertyName("warnings_and_cautions")]
+        public List<string> WarningsAndCautions { get; set; } 
+
+        [JsonPropertyName("boxed_warning")]
+        public List<string> BoxedWarning { get; set; }
+        
+        [JsonPropertyName("contraindications")]
+        public List<string> Contraindications { get; set; }
+        
+        [JsonPropertyName("drug_interactions")]
+        public List<string> DrugInteractions { get; set; }
+        
+        [JsonPropertyName("pregnancy")]
+        public List<string> Pregnancy { get; set; }
+        
+        [JsonPropertyName("nursing_mothers")]
+        public List<string> NursingMothers { get; set; }
+        
+        [JsonPropertyName("adverse_reactions")]
+        public List<string> AdverseReactions { get; set; }
+        
+        [JsonPropertyName("information_for_patients")]
+        public List<string> InformationForPatients { get; set; }
+        
+        [JsonPropertyName("description")]
+        public List<string> Description { get; set; }
+
     }
 
     public partial class OpenFda

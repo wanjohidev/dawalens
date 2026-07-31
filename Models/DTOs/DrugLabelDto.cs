@@ -28,5 +28,8 @@ namespace dawalens.Models.DTOs
         public string PregnancyOrBreastFeeding { get; set; }
         public string DoNotUse { get; set; }
         public string StopUse { get; set; }
+
+        
+
     }
 }

@@ -49,7 +49,6 @@ namespace dawalens.Controllers
             }
 
             var drug = await _drugService.GetDrugLabelAsync(name);
-
             if (drug == null)
                 return NotFound($"No drug found for {name}.");
 
@@ -80,7 +79,6 @@ namespace dawalens.Controllers
             }
 
             var drug = await _drugService.GetDrugLabelAsync(name);
-
             if (drug == null)
                 return NotFound($"No drug found for {name}.");
 
@@ -100,7 +98,6 @@ namespace dawalens.Controllers
                 return NotFound();
 
             var drug = await _drugService.GetDrugLabelAsync(name);
-
             if (drug == null)
                 return NotFound();
 
