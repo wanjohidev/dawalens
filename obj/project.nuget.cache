@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "9/wOGmCnMJg=",
+  "dgSpecHash": "d89ZeE9S3Pw=",
   "success": true,
   "projectFilePath": "/Users/wanjohi/Desktop/Portfolio/dawalens/dawalens.csproj",
   "expectedPackageFiles": [
@@ -27,6 +27,7 @@
     "/Users/wanjohi/.nuget/packages/microsoft.visualstudio.solutionpersistence/1.0.52/microsoft.visualstudio.solutionpersistence.1.0.52.nupkg.sha512",
     "/Users/wanjohi/.nuget/packages/mono.texttemplating/3.0.0/mono.texttemplating.3.0.0.nupkg.sha512",
     "/Users/wanjohi/.nuget/packages/newtonsoft.json/13.0.3/newtonsoft.json.13.0.3.nupkg.sha512",
+    "/Users/wanjohi/.nuget/packages/questpdf/2026.7.2/questpdf.2026.7.2.nupkg.sha512",
     "/Users/wanjohi/.nuget/packages/sqlitepclraw.bundle_e_sqlite3/2.1.11/sqlitepclraw.bundle_e_sqlite3.2.1.11.nupkg.sha512",
     "/Users/wanjohi/.nuget/packages/sqlitepclraw.core/2.1.11/sqlitepclraw.core.2.1.11.nupkg.sha512",
     "/Users/wanjohi/.nuget/packages/sqlitepclraw.lib.e_sqlite3/2.1.11/sqlitepclraw.lib.e_sqlite3.2.1.11.nupkg.sha512",

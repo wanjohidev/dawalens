@@ -11,7 +11,7 @@ namespace dawalens.Models.DTOs
         public string GenericName { get; set; }
         public string Manufacturer { get; set; }
 
-        // Usage
+        // On usage
         public string Purpose { get; set; }
         public string ActiveIngredient { get; set; }
         public string IndicationsAndUsage { get; set; }
@@ -21,9 +21,10 @@ namespace dawalens.Models.DTOs
         // Check before prescribing
         public string WhenUsing { get; set; }
         public string AskDoctor { get; set; }
-        public string Warnings { get; set; }
+        
 
         // Danger zone
+        public string Warnings { get; set; }
         public string PregnancyOrBreastFeeding { get; set; }
         public string DoNotUse { get; set; }
         public string StopUse { get; set; }

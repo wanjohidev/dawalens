@@ -13,6 +13,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<ICacheInterface, CacheRepository>();
 
 builder.Services.AddScoped<DrugService>();
+builder.Services.AddScoped<pdfService>();
 
 builder.Services.AddHttpClient();
 builder.Services.AddControllers();
