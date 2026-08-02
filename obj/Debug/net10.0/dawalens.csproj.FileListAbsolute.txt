@@ -177,9 +177,6 @@
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/rjsmcshtml.dswa.cache.json
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/scopedcss/bundle/dawalens.styles.css
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/pf6mf5xvcu-{0}-5chl36r618-5chl36r618.gz
-/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/mhzrre1ckd-{0}-u0hvay7laj-u0hvay7laj.gz
-/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/uu8sstmb6r-{0}-r0beuqxerm-r0beuqxerm.gz
-/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/a4rvor0lb4-{0}-ru2wpi5ipe-ru2wpi5ipe.gz
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/staticwebassets.build.json
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/staticwebassets.build.json.cache
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/staticwebassets.development.json
@@ -191,3 +188,6 @@
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/dawalens.pdb
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/dawalens.genruntimeconfig.cache
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/ref/dawalens.dll
+/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/mhzrre1ckd-{0}-sjiiv8esmq-sjiiv8esmq.gz
+/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/uu8sstmb6r-{0}-bct40eg9ah-bct40eg9ah.gz
+/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/a4rvor0lb4-{0}-zuqwlebplu-zuqwlebplu.gz

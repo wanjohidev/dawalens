@@ -27,11 +27,13 @@ namespace dawalens.Controllers
         }
 
         // Endpoints
+
+        // 1. Search for a drug label
         [HttpGet("search")]
-        public async Task<IActionResult> GetDrugLabel([FromQuery] string name)
+        public async Task<IActionResult> GetDrugLabel([FromQuery] string drugName)
         {
             // Parameter Validation Checks
-            if (string.IsNullOrWhiteSpace(name))
+            if (string.IsNullOrWhiteSpace(drugName))
             {
                 return BadRequest(new ApiError
                 {
@@ -39,7 +41,7 @@ namespace dawalens.Controllers
                     Message = "Drug name is empty."
                 });
             }
-            if (name.Length > 20 || !Regex.IsMatch(name, "^[a-zA-Z]+$"))
+            if (drugName.Length > 20 || !Regex.IsMatch(drugName, "^[a-zA-Z]+$"))
             {
                 return BadRequest(new ApiError
                 {
@@ -48,20 +50,20 @@ namespace dawalens.Controllers
                 });
             }
 
-            var drug = await _drugService.GetDrugLabelAsync(name);
+            var drug = await _drugService.GetDrugLabelAsync(drugName);
             if (drug == null)
-                return NotFound($"No drug found for {name}.");
+                return NotFound($"No drug found for {drugName}.");
 
             return Ok(drug);
         }
 
-
+        // 2. Create PDF
         [HttpPost("createpdf")]
-        public async Task<IActionResult> CreatePdf([FromQuery] string name)
+        public async Task<IActionResult> CreatePdf([FromQuery] string drugName)
         {
 
             // Parameter Validation Checks
-            if (string.IsNullOrWhiteSpace(name))
+            if (string.IsNullOrWhiteSpace(drugName))
             {
                 return BadRequest(new ApiError
                 {
@@ -69,7 +71,7 @@ namespace dawalens.Controllers
                     Message = "Drug name is empty."
                 });
             }
-            if (name.Length > 20 || !Regex.IsMatch(name, "^[a-zA-Z]+$"))
+            if (drugName.Length > 20 || !Regex.IsMatch(drugName, "^[a-zA-Z]+$"))
             {
                 return BadRequest(new ApiError
                 {
@@ -78,31 +80,32 @@ namespace dawalens.Controllers
                 });
             }
 
-            var drug = await _drugService.GetDrugLabelAsync(name);
+            var drug = await _drugService.GetDrugLabelAsync(drugName);
             if (drug == null)
-                return NotFound($"No drug found for {name}.");
+                return NotFound($"No drug found for {drugName}.");
 
             byte[] pdfBytes = _pdfService.GeneratePdf(drug);
-
             var fileName = $"{(drug.GenericName ?? "drug-label").Replace(" ", "-")}.pdf";
 
             return File(pdfBytes, "application/pdf", fileName);
         }
 
-
+        // 3. Preview PDF in QuestPDF Companion
         [HttpPost("previewpdf")]
-        public async Task<IActionResult> PreviewPdf([FromQuery] string name)
+        public async Task<IActionResult> PreviewPdf([FromQuery] string drugName)
         {
             // not visible outside of a development environment
             if (!_env.IsDevelopment())
                 return NotFound();
 
-            var drug = await _drugService.GetDrugLabelAsync(name);
+            var drug = await _drugService.GetDrugLabelAsync(drugName);
             if (drug == null)
                 return NotFound();
 
             _pdfService.PreviewInCompanion(drug);
             return Ok("View in Companion");
         }
+
+
     }
 }

@@ -655,6 +655,19 @@
           }
         }
       },
+      "Resend/0.8.0": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/Resend.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Resend.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "SQLitePCLRaw.bundle_e_sqlite3/2.1.11": {
         "type": "package",
         "dependencies": {
@@ -2683,6 +2696,21 @@
         "runtimes/win-x86/native/qpdf.dll"
       ]
     },
+    "Resend/0.8.0": {
+      "sha512": "xaG5Q19IbKQ/zEWZ2jviw7mvco6Irz6DuUgnU3YRrF2iCrLq2ADf6jkiGBVq/Xyuqk+2bWBuwGpQPeclfz0RWA==",
+      "type": "package",
+      "path": "resend/0.8.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "icon.png",
+        "lib/net8.0/Resend.dll",
+        "lib/net8.0/Resend.xml",
+        "resend.0.8.0.nupkg.sha512",
+        "resend.nuspec"
+      ]
+    },
     "SQLitePCLRaw.bundle_e_sqlite3/2.1.11": {
       "sha512": "DC4nA7yWnf4UZdgJDF+9Mus4/cb0Y3Sfgi3gDnAoKNAIBwzkskNAbNbyu+u4atT0ruVlZNJfwZmwiEwE5oz9LQ==",
       "type": "package",
@@ -3048,6 +3076,7 @@
       "Microsoft.EntityFrameworkCore.Design >= 10.0.10",
       "Microsoft.EntityFrameworkCore.Sqlite >= 10.0.10",
       "QuestPDF >= 2026.7.2",
+      "Resend >= 0.8.0",
       "Swashbuckle.AspNetCore >= 10.2.3"
     ]
   },
@@ -3115,6 +3144,10 @@
           "QuestPDF": {
             "target": "Package",
             "version": "[2026.7.2, )"
+          },
+          "Resend": {
+            "target": "Package",
+            "version": "[0.8.0, )"
           },
           "Swashbuckle.AspNetCore": {
             "target": "Package",

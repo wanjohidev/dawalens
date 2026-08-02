@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("8cd40a32-065d-47ac-a942-76b1af07c098")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("dawalens")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4fbea025166856aabe52dd5989c927c63bee8189")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+861c1e80e695077cdad9f9d4683e7ee339396bfc")]
 [assembly: System.Reflection.AssemblyProductAttribute("dawalens")]
 [assembly: System.Reflection.AssemblyTitleAttribute("dawalens")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
