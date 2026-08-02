@@ -18,19 +18,23 @@
 
         <form id="search-form" role="search">
             <fieldset role="group">
-                <input type="search" id="drug-name" placeholder="Search a drug e.g. Ibuprofen" required>
+                <input type="search" id="drug-name" placeholder="Search for an over-the-counter (OTC) drug e.g. Ibuprofen" required>
                 <input type="submit" value="Search">
             </fieldset>
         </form>
 
-        <p id="error-message" hidden></p>
+        <section id="status-region" aria-live="polite">
+            <p id="loading-message" hidden></p>
+            <p id="error-message" role="alert" hidden></p>
+        </section>
 
         <section id="results" hidden>
 
             <header>
                 <h2 id="result-name"></h2>
                 <p id="result-manufacturer"></p>
-                <button id="whatsapp-btn" disabled title="coming-sson">Send to WhatsApp</button>
+                <button id="email-btn">Share on Email</button>
+                <p id="pdf-loading-message" hidden></p>
             </header>
         
 
@@ -90,8 +94,31 @@
                     <summary><strong>Stop Use</strong></summary>
                     <p data-field="stopUse"></p>
                 </details>
-
             </div>
+
+            <dialog id="email-dialog">
+
+                <article>
+                    <header>
+                        <p><small>Press <i>ESC</i> to exit this preview</small></p>
+                    </header>
+
+                    <embed id="pdf-preview" type="application/pdf" width="100%" height="400">
+
+                    <label for="email">Email: 
+                        <input type="email" id="email" placeholder="example@email.com" required>
+                    </label>
+
+                    <p id="send-error" hidden></p>
+                    <p id="send-success" hidden></p>
+
+                    <footer>
+                        <button id="cancel-send" class="secondary">Cancel</button>
+                        <button id="confirm-send">Confirm Send</button>
+                    </footer>
+                </article>
+
+            </dialog>
 
         </section>
 

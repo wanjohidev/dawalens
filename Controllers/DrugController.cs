@@ -55,8 +55,26 @@ namespace dawalens.Controllers
             return Ok(drug);
         }
 
-        // 2. Get PDF
-        [HttpGet("pdf")]
+        // 2. Create PDF
+        [HttpPost("createpdf")]
+        public async Task<IActionResult> CreatePdf([FromQuery] string drugName)
+        {
+            var validationError = InputValidator.ValidateControllerInput(drugName);
+            if (validationError != null)
+                return BadRequest(validationError);
+
+            var drug = await _drugService.GetDrugLabelAsync(drugName);
+            if (drug == null)
+                return NotFound($"No drug found for {drugName}.");
+
+            byte[] pdfBytes = _pdfService.GeneratePdf(drug);
+            var fileName = $"{(drug.GenericName ?? "drug-label").Replace(" ", "-")}.pdf";
+
+            return File(pdfBytes, "application/pdf", fileName);
+        }
+
+        // 3. Get PDF
+        [HttpGet("getpdf")]
         public async Task<IActionResult> GetPdf([FromQuery] string drugName)
         {
             var validationError = InputValidator.ValidateControllerInput(drugName);
@@ -74,7 +92,7 @@ namespace dawalens.Controllers
         }
 
 
-        // 3. Send Email Endpoint
+        // 4. Send Email Endpoint
         [HttpPost("sendemail")]
         public async Task<IActionResult> SendEmail([FromQuery]string drugName, [FromQuery]string email)
         {
@@ -92,7 +110,7 @@ namespace dawalens.Controllers
             // baseUrl for reaching this API - set to ngrok during dev
             // pdfUrl - path to GET Pdf Endpoint
             var baseUrl = _config["InDevelopmentUrl"];
-            var pdfUrl = $"{baseUrl}/api/Drug/pdf?drugName={Uri.EscapeDataString(drugName)}";
+            var pdfUrl = $"{baseUrl}/api/Drug/getpdf?drugName={Uri.EscapeDataString(drugName)}";
 
             await _resendEmailService.SendPdfAsync(email, pdfUrl, drug.GenericName);
 
@@ -102,7 +120,7 @@ namespace dawalens.Controllers
             });   
         }
 
-        // MISC - During Dev - Preview PDF in QuestPDF Companion
+        // 5. MISC - During Dev - Preview PDF in QuestPDF Companion
         [HttpPost("previewpdf")]
         public async Task<IActionResult> PreviewPdf([FromQuery] string drugName)
         {
