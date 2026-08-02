@@ -23,7 +23,7 @@ searchForm.addEventListener("submit", async (event) => {
 
     try {
         
-        const response = await fetch(`${searchRoute}?name=${encodeURIComponent(drugName)}`);
+        const response = await fetch(`${searchRoute}?drugName=${encodeURIComponent(drugName)}`);
         console.log(response);
 
         if (!response.ok){

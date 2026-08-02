@@ -18,12 +18,12 @@ namespace dawalens.Services
         }
 
         // Urls
-        private const string LabelUrl =  "https://api.fda.gov/drug/label.json";
+        private const string DrugLabelUrl =  "https://api.fda.gov/drug/label.json";
 
         // Cache Expiration Logic
         private bool IsExpiredFromCache(DateTime cachedAt)
         {
-            if ((DateTime.UtcNow - cachedAt) > TimeSpan.FromDays(7))
+            if ((DateTime.Now - cachedAt) > TimeSpan.FromDays(7))
                 return true;
             return false;
         }
@@ -32,7 +32,7 @@ namespace dawalens.Services
 
         public async Task<DrugLabelDto?> GetDrugLabelAsync(string drugName)
         {
-            // === Cache Check Logic ===
+            // Cache Check Logic
             // 1. If hit - retrieve from cache
             var drugFromCache = await _cacheRepo.GetFromCacheAsync(drugName);
 
@@ -44,7 +44,7 @@ namespace dawalens.Services
             
             // 2. If miss - retrieve from OpenFDA API
             var encodedDrugName = Uri.EscapeDataString(drugName);
-            var url = $"{LabelUrl}?search=openfda.generic_name:{encodedDrugName}&limit=1";
+            var url = $"{DrugLabelUrl}?search=openfda.generic_name:{encodedDrugName}+OR+openfda.brand_name:{encodedDrugName}+OR+openfda.substance_name:{encodedDrugName}&limit=1";
 
             var response = await _client.GetAsync(url);
             if (!response.IsSuccessStatusCode)

@@ -24,8 +24,7 @@ builder.Services.AddScoped<DrugService>();
 builder.Services.AddScoped<pdfService>();
 builder.Services.AddScoped<ResendEmailService>();
 
-builder.Services.AddHttpClient<DrugService>();
-builder.Services.AddHttpClient<ResendEmailService>();
+builder.Services.AddHttpClient();
 
 builder.Services.AddControllers();
 

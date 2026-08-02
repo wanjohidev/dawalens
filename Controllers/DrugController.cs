@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using dawalens.ErrorHandling;
+using dawalens.Helpers;
 using dawalens.Models.DTOs;
 using dawalens.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -17,12 +18,23 @@ namespace dawalens.Controllers
         // DI
         private readonly DrugService _drugService;
         private readonly pdfService _pdfService;
+        private readonly ResendEmailService _resendEmailService;
+        private readonly IConfiguration _config;
         private readonly IWebHostEnvironment _env;
 
-        public DrugController(DrugService drugService, pdfService pdfService, IWebHostEnvironment env)
+        public DrugController
+        (
+            DrugService drugService, 
+            pdfService pdfService,
+            ResendEmailService resendEmailService,
+            IConfiguration config, 
+            IWebHostEnvironment env
+        )
         {
             _drugService = drugService;
             _pdfService = pdfService;
+            _resendEmailService = resendEmailService;
+            _config = config;
             _env = env;
         }
 
@@ -32,23 +44,9 @@ namespace dawalens.Controllers
         [HttpGet("search")]
         public async Task<IActionResult> GetDrugLabel([FromQuery] string drugName)
         {
-            // Parameter Validation Checks
-            if (string.IsNullOrWhiteSpace(drugName))
-            {
-                return BadRequest(new ApiError
-                {
-                    Code = "INVALID_INPUT",
-                    Message = "Drug name is empty."
-                });
-            }
-            if (drugName.Length > 20 || !Regex.IsMatch(drugName, "^[a-zA-Z]+$"))
-            {
-                return BadRequest(new ApiError
-                {
-                    Code = "INVALID_INPUT",
-                    Message = "Drug name must only contain letters (A-Z) and be no more than 50 characters long."
-                });
-            }
+           var validationError = InputValidator.ValidateControllerInput(drugName);
+           if (validationError != null)
+                return BadRequest(validationError);
 
             var drug = await _drugService.GetDrugLabelAsync(drugName);
             if (drug == null)
@@ -57,28 +55,13 @@ namespace dawalens.Controllers
             return Ok(drug);
         }
 
-        // 2. Create PDF
-        [HttpPost("createpdf")]
-        public async Task<IActionResult> CreatePdf([FromQuery] string drugName)
+        // 2. Get PDF
+        [HttpGet("pdf")]
+        public async Task<IActionResult> GetPdf([FromQuery] string drugName)
         {
-
-            // Parameter Validation Checks
-            if (string.IsNullOrWhiteSpace(drugName))
-            {
-                return BadRequest(new ApiError
-                {
-                    Code = "INVALID_INPUT",
-                    Message = "Drug name is empty."
-                });
-            }
-            if (drugName.Length > 20 || !Regex.IsMatch(drugName, "^[a-zA-Z]+$"))
-            {
-                return BadRequest(new ApiError
-                {
-                    Code = "INVALID_INPUT",
-                    Message = "Drug name must only contain letters (A-Z) and be no more than 50 characters long."
-                });
-            }
+            var validationError = InputValidator.ValidateControllerInput(drugName);
+            if (validationError != null)
+                return BadRequest(validationError);
 
             var drug = await _drugService.GetDrugLabelAsync(drugName);
             if (drug == null)
@@ -90,7 +73,36 @@ namespace dawalens.Controllers
             return File(pdfBytes, "application/pdf", fileName);
         }
 
-        // 3. Preview PDF in QuestPDF Companion
+
+        // 3. Send Email Endpoint
+        [HttpPost("sendemail")]
+        public async Task<IActionResult> SendEmail([FromQuery]string drugName, [FromQuery]string email)
+        {
+            var validationError = InputValidator.ValidateControllerInput(drugName);
+            if (validationError != null)
+                return BadRequest(validationError);
+
+            if (!InputValidator.IsEmailVaild(email))
+                return BadRequest("Check your email spelling format & try again.");
+
+            var drug = await _drugService.GetDrugLabelAsync(drugName);
+            if (drug == null)
+                return NotFound($"No drug found for {drugName}.");
+
+            // baseUrl for reaching this API - set to ngrok during dev
+            // pdfUrl - path to GET Pdf Endpoint
+            var baseUrl = _config["InDevelopmentUrl"];
+            var pdfUrl = $"{baseUrl}/api/Drug/pdf?drugName={Uri.EscapeDataString(drugName)}";
+
+            await _resendEmailService.SendPdfAsync(email, pdfUrl, drug.GenericName);
+
+            return Ok(new
+            {
+                Mesaage = "Email sent successfully!"
+            });   
+        }
+
+        // MISC - During Dev - Preview PDF in QuestPDF Companion
         [HttpPost("previewpdf")]
         public async Task<IActionResult> PreviewPdf([FromQuery] string drugName)
         {
@@ -103,9 +115,7 @@ namespace dawalens.Controllers
                 return NotFound();
 
             _pdfService.PreviewInCompanion(drug);
-            return Ok("View in Companion");
+            return Ok("Viewing in Companion");
         }
-
-
     }
 }

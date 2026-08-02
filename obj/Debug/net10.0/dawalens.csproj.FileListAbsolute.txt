@@ -47,6 +47,7 @@
 /Users/wanjohi/Desktop/Portfolio/dawalens/bin/Debug/net10.0/Mono.TextTemplating.dll
 /Users/wanjohi/Desktop/Portfolio/dawalens/bin/Debug/net10.0/Newtonsoft.Json.dll
 /Users/wanjohi/Desktop/Portfolio/dawalens/bin/Debug/net10.0/QuestPDF.dll
+/Users/wanjohi/Desktop/Portfolio/dawalens/bin/Debug/net10.0/Resend.dll
 /Users/wanjohi/Desktop/Portfolio/dawalens/bin/Debug/net10.0/SQLitePCLRaw.batteries_v2.dll
 /Users/wanjohi/Desktop/Portfolio/dawalens/bin/Debug/net10.0/SQLitePCLRaw.core.dll
 /Users/wanjohi/Desktop/Portfolio/dawalens/bin/Debug/net10.0/SQLitePCLRaw.provider.e_sqlite3.dll
@@ -177,6 +178,8 @@
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/rjsmcshtml.dswa.cache.json
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/scopedcss/bundle/dawalens.styles.css
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/pf6mf5xvcu-{0}-5chl36r618-5chl36r618.gz
+/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/mhzrre1ckd-{0}-sjiiv8esmq-sjiiv8esmq.gz
+/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/uu8sstmb6r-{0}-ao5454ihf7-ao5454ihf7.gz
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/staticwebassets.build.json
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/staticwebassets.build.json.cache
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/staticwebassets.development.json
@@ -188,6 +191,4 @@
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/dawalens.pdb
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/dawalens.genruntimeconfig.cache
 /Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/ref/dawalens.dll
-/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/mhzrre1ckd-{0}-sjiiv8esmq-sjiiv8esmq.gz
-/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/uu8sstmb6r-{0}-bct40eg9ah-bct40eg9ah.gz
-/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/a4rvor0lb4-{0}-zuqwlebplu-zuqwlebplu.gz
+/Users/wanjohi/Desktop/Portfolio/dawalens/obj/Debug/net10.0/compressed/a4rvor0lb4-{0}-fyofu6jnxz-fyofu6jnxz.gz
