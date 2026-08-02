@@ -52,4 +52,15 @@ app.UseStaticFiles();
 
 app.MapControllers();
 
+// === Health Endpoint ===
+// Useful check if API is alive
+app.MapGet("/health", () => Results.Ok(new
+{
+    Application = "DawaLens",
+    Status = "Running",
+    Environent = app.Environment.EnvironmentName,
+    Time = DateTime.Now
+}
+));
+
 app.Run();

@@ -24,7 +24,7 @@ namespace dawalens.Services
         {
             var email = new EmailMessage
             {
-                From = "DawaLens <onboarding@resend.dev>",
+                From = "DawaLens <noreply@dawalens.site>",
                 To = recepientEmail,
                 Subject = $"From XYZ Pharmacy: Drug Label for {drugName}",
                 HtmlBody = $"""
