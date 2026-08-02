@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("dawalens")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b91b951e94f9787805191f1fa3b3f0081c780614")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4fbea025166856aabe52dd5989c927c63bee8189")]
 [assembly: System.Reflection.AssemblyProductAttribute("dawalens")]
 [assembly: System.Reflection.AssemblyTitleAttribute("dawalens")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
