@@ -5,8 +5,6 @@ DawaLens is a web application that searches the OpenFDA API for drug label infor
 ## Live Demo
 
 - [DawaLens](https://dawalens.up.railway.app)
-
-  *Note: Since it is hosted on Render's free tier, the first request after inactivity may take 45-60s to wake the service.*
   
 ## Features
 
