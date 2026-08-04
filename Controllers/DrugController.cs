@@ -109,7 +109,7 @@ namespace dawalens.Controllers
 
             // baseUrl for reaching this API - set to ngrok during dev
             // pdfUrl - path to GET Pdf Endpoint
-            var baseUrl = _config["InDevelopmentUrl"];
+            var baseUrl = _config["InProductionUrl"];
             var pdfUrl = $"{baseUrl}/api/Drug/getpdf?drugName={Uri.EscapeDataString(drugName)}";
 
             await _resendEmailService.SendPdfAsync(email, pdfUrl, drug.GenericName);
